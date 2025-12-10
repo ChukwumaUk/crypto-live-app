@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+<section class="market-data">
+    <p>Full Crypto Market Data: See Top-Ranked Prices (Bitcoin to the Lowest), Updated Every 24 Hours.</p>
+    <h2>Top coins (by rank)</h2>
+
+    <% if (locals.error) { %>
+        <div class="error"><%= error %></div>
+    <% } %>
+
+    <% if (coins.length === 0) { %>
+        <p>No coin data available right now.</p>
+    <% } else { %>
+        <div class="table-wrap">
+            <table class="coins-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Coin</th>
+                        <th>Price (USD)</th>
+                        <th>Market Cap</th>
+                        <th>24h Vol</th>
+                        <th>24h %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% coins.forEach(c => { %>
+                        <tr>
+                            <td><%= c.rank %></td>
+                            <td>
+                                <a href="/coin/<%= c.id %>">(<%= c.symbol %>)</a>
+                            </td>
+                            <td>$<%= Number(c.price).toLocaleString(undefined, {maximumFractionDigits: 2}) %></td>
+                            <td>$<%= Number(c.market_cap).toLocaleString() %></td>
+                            <td>$<%= Number(c.volume_24h).toLocaleString() %></td>
+                            <td class="<%= c.percent_change_24h >= 0 ? 'pos' : 'neg' %>">
+                                <%= Number(c.percent_change_24h).toFixed(2) %>%
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        
+    <% } %>
+
+
+</section>
+
+<%- include('partials/footer') %>

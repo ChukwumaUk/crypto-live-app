@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<section>
+  <a href="/" class="back-button"><i class="fa-solid fa-angle-left"></i> Back to list</a>
+  <h2><%= coin.name %> (<%= coin.symbol %>)</h2>
+
+  <ul class="coin-details">
+    <li><strong>Rank:</strong> <%= coin.rank %></li>
+    <li><strong>Price (USD):</strong> $<%= Number(coin.price).toLocaleString(undefined, {maximumFractionDigits:2}) %></li>
+    <li><strong>Market Cap:</strong> $<%= Number(coin.market_cap).toLocaleString() %></li>
+    <li><strong>24h Volume:</strong> $<%= Number(coin.volume_24h).toLocaleString() %></li>
+    <li><strong>24h Change:</strong> <span class="<%= coin.percent_change_24h >= 0 ? 'pos' : 'neg' %>"><%= coin.percent_change_24h %>%</span></li>
+    <li><strong>ATH:</strong> $<%= coin.ath_price %> on <%= coin.ath_date %></li>
+    <li><strong>Last Updated:</strong> <%= coin.last_updated %></li>
+    <li><strong>Total Supply:</strong> <%= coin.total_supply %></li>
+    <li><strong>Max Supply:</strong> <%= coin.max_supply %></li>
+  </ul>
+</section>
+
+<%- include('partials/footer') %>

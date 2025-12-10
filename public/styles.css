@@ -1,0 +1,246 @@
+
+:root {
+  --bg: #0f1724;
+  --card: #0b1220;
+  --muted: #9aa4b2;
+  --accent: #ce0017;
+  --green: #16a34a;
+  --red: #ef4444;
+  --glass: rgba(255,255,255,0.03);
+  --maxwidth: 1100px;
+  --radius: 12px;
+  --gap: 18px;
+}
+
+/* RESET / BOX-SIZING */
+* { box-sizing: border-box; }
+
+/* 
+Page background and global layout
+*/
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, #071224 0%, #0b1220 100%);
+  color: #e6eef6;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;      /* important: stack header / main / footer vertically */
+  align-items: center;         /* center the content horizontally */
+  gap: var(--gap);
+}
+
+/* Constrain the content width but allow full-width backgrounds for header/footer:
+   Put main page content inside a centered container (.container).
+*/
+.container {
+  width: 100%;
+  max-width: var(--maxwidth);
+  padding: 0 16px;
+}
+
+/* Header styling */
+header {
+  width: 100%;
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+}
+
+/* Header inner layout */
+header .header-inner {
+  /*max-width: var(--maxwidth); */
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+}
+
+
+header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  
+}
+header nav a {
+  color: #dbeafe;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.95rem;
+}
+header nav a:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+.brand a:hover {
+    text-decoration: none;
+}
+
+/* Main page area */
+main, section {
+  width: 100%;
+}
+
+/* Page title area */
+section h2 {
+  margin: 6px 0 12px;
+  font-size: 1.15rem;
+}
+
+.market-data p {
+  text-align: center;
+}
+
+/* Table wrapper: allows horizontal scroll on small screens */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+/* Coins table */
+.coins-table {
+  width: 100%;
+  min-width: 720px; /* allow horizontal scroll on smaller devices */
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  color: #e6eef6;
+}
+
+/* Table header */
+.coins-table thead th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  white-space: nowrap;
+}
+
+/* Table rows/cells */
+.coins-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.coins-table tbody tr:hover td {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Positive / negative */
+.pos { color: var(--green); font-weight: 600; }
+.neg { color: var(--red); font-weight: 600; }
+
+.back-button {
+    display: inline-block;
+    padding: 10px;
+    background: var(--bg);
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 2rem;
+
+}
+
+/* Coin details list */
+.coin-details {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+.coin-details li {
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.03);
+}
+
+/* header inner layout */
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* coin header layout */
+.coin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.coin-price { text-align: right; }
+.price-large { font-size: 1.35rem; font-weight: 700; }
+
+
+/* Error box */
+.error {
+  background: rgba(239,68,68,0.12);
+  color: #ffdada;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  max-width: 100%;
+}
+
+/* Footer */
+.site-footer {
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.01);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(2,6,23,0.35);
+}
+
+/* Links */
+a { color: #dbeafe; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* --------------------------------------------
+   Responsive rules
+   - Tablet: up to 900px
+   - Mobile: up to 600px
+---------------------------------------------*/
+
+@media (max-width: 900px) {
+  :root { --maxwidth: 900px; }
+
+  header h1 { font-size: 1.1rem; }
+  .coins-table { min-width: 640px; }
+  .coins-table thead th, .coins-table tbody td { padding: 10px 12px; font-size: 0.9rem; }
+}
+
+@media (max-width: 600px) {
+  /* reduce padding and font sizes for small screens */
+  body { padding: 12px; gap: 12px; }
+  .container { padding: 0 10px; }
+  header { padding: 10px 12px; }
+  header h1 { font-size: 1rem; }
+
+  /* Table becomes horizontally scrollable (wrapper handles it) */
+  .coins-table { min-width: 560px; }
+  .coins-table thead th, .coins-table tbody td { padding: 8px 10px; font-size: 0.85rem; }
+
+  /* Make coin details readable on small screens */
+  .coin-details li { font-size: 0.95rem; }
+
+  /* Footer small */
+  .site-footer { font-size: 0.8rem; padding: 10px; }
+
+  /* If we want to hide less important columns on tiny screens, you can add:
+     .coins-table thead th:nth-child(4), .coins-table td:nth-child(4) { display: none; }
+     But for clarity we keep columns visible and rely on horizontal scroll.
+  */
+}
